@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vihanga Kavish | Full Stack Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0a0a0a 100%);
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #00d4ff;
+            border-radius: 50%;
+            animation: float 15s infinite;
+            box-shadow: 0 0 10px #00d4ff, 0 0 20px #00d4ff;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Grid Lines */
+        .grid-lines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-image: 
+                linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: perspective(500px) rotateX(60deg) translateY(0); }
+            100% { transform: perspective(500px) rotateX(60deg) translateY(50px); }
+        }
+
+        /* Glitch Text Effect */
+        .glitch {
+            font-family: 'Orbitron', sans-serif;
+            position: relative;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(0, 212, 255, 0.8);
+        }
+
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .glitch::before {
+            left: 2px;
+            text-shadow: -2px 0 #ff00ff;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+
+        .glitch::after {
+            left: -2px;
+            text-shadow: -2px 0 #00d4ff;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim2 5s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim {
+            0% { clip: rect(31px, 9999px, 94px, 0); }
+            20% { clip: rect(54px, 9999px, 96px, 0); }
+            40% { clip: rect(70px, 9999px, 99px, 0); }
+            60% { clip: rect(3px, 9999px, 63px, 0); }
+            80% { clip: rect(37px, 9999px, 95px, 0); }
+            100% { clip: rect(68px, 9999px, 39px, 0); }
+        }
+
+        @keyframes glitch-anim2 {
+            0% { clip: rect(65px, 9999px, 99px, 0); }
+            20% { clip: rect(93px, 9999px, 4px, 0); }
+            40% { clip: rect(26px, 9999px, 100px, 0); }
+            60% { clip: rect(11px, 9999px, 14px, 0); }
+            80% { clip: rect(63px, 9999px, 46px, 0); }
+            100% { clip: rect(28px, 9999px, 93px, 0); }
+        }
+
+        /* Typing Effect */
+        .typing {
+            overflow: hidden;
+            border-right: 3px solid #00d4ff;
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #00d4ff; }
+        }
+
+        /* Neon Button */
+        .neon-btn {
+            position: relative;
+            display: inline-block;
+            padding: 15px 30px;
+            color: #00d4ff;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-decoration: none;
+            font-size: 14px;
+            overflow: hidden;
+            transition: 0.2s;
+            border: 2px solid #00d4ff;
+            background: transparent;
+            cursor: pointer;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .neon-btn:hover {
+            color: #0a0a0a;
+            background: #00d4ff;
+            box-shadow: 0 0 10px #00d4ff, 0 0 40px #00d4ff, 0 0 80px #00d4ff;
+        }
+
+        .neon-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.4), transparent);
+            transition: 0.5s;
+        }
+
+        .neon-btn:hover::before {
+            left: 100%;
+        }
+
+        /* Card Hover Effects */
+        .skill-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .skill-card:hover::before {
+            left: 100%;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            border-color: #00d4ff;
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+        }
+
+        /* Admin Panel Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a2e 0%, #0a0a0a 100%);
+            margin: 10% auto;
+            padding: 40px;
+            border: 2px solid #00d4ff;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 10px;
+            box-shadow: 0 0 50px rgba(0, 212, 255, 0.3);
+            animation: modalSlide 0.3s ease;
+        }
+
+        @keyframes modalSlide {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .admin-input {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #00d4ff;
+            color: #fff;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .admin-input:focus {
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #00d4ff;
+            border-radius: 5px;
+        }
+
+        /* Pulse Animation */
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 212, 255, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(0, 212, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 212, 255, 0); }
+        }
+
+        /* Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #00d4ff;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: all 0.1s ease;
+            mix-blend-mode: difference;
+        }
+
+        .cursor-follower {
+            width: 40px;
+            height: 40px;
+            background: rgba(0, 212, 255, 0.1);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transition: all 0.3s ease;
+        }
+
+        /* Loading Screen */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0a0a0a;
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s;
+        }
+
+        .loader-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 24px;
+            color: #00d4ff;
+            animation: pulse 1.5s infinite;
+        }
+
+        /* Admin Dashboard */
+        .admin-dashboard {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0a0a0a;
+            z-index: 999;
+            overflow-y: auto;
+        }
+
+        .admin-sidebar {
+            width: 250px;
+            height: 100vh;
+            background: #1a1a2e;
+            border-right: 2px solid #00d4ff;
+            position: fixed;
+            left: 0;
+            top: 0;
+            padding: 20px;
+        }
+
+        .admin-main {
+            margin-left: 250px;
+            padding: 40px;
+            min-height: 100vh;
+        }
+
+        .stat-card {
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid #00d4ff;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+        <div class="loader-text">INITIALIZING SYSTEM...</div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-follower" id="cursor-follower"></div>
+
+    <!-- Background Animations -->
+    <div class="bg-animation"></div>
+    <div class="particles" id="particles"></div>
+    <div class="grid-lines"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-black/50 backdrop-blur-md border-b border-cyan-500/30">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold font-['Orbitron'] text-cyan-400 tracking-wider">
+                VK<span class="text-white">.DEV</span>
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="hover:text-cyan-400 transition-colors font-semibold tracking-wide">HOME</a>
+                <a href="#about" class="hover:text-cyan-400 transition-colors font-semibold tracking-wide">ABOUT</a>
+                <a href="#skills" class="hover:text-cyan-400 transition-colors font-semibold tracking-wide">SKILLS</a>
+                <a href="#projects" class="hover:text-cyan-400 transition-colors font-semibold tracking-wide">PROJECTS</a>
+                <a href="#contact" class="hover:text-cyan-400 transition-colors font-semibold tracking-wide">CONTACT</a>
+            </div>
+            <button onclick="openAdminModal()" class="neon-btn text-xs py-2 px-4">
+                <i class="fas fa-lock mr-2"></i>ADMIN
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
+        <div class="container mx-auto px-6 text-center z-10">
+            <div class="mb-4 text-cyan-400 font-['Orbitron'] tracking-[0.5em] text-sm animate-pulse">
+                WELCOME TO MY DIGITAL SPACE
+            </div>
+            <h1 class="glitch text-6xl md:text-8xl font-black mb-6" data-text="VIHANGA KAVISH">
+                VIHANGA KAVISH
+            </h1>
+            <div class="h-16 flex justify-center items-center mb-8">
+                <p class="typing text-xl md:text-3xl text-gray-300 font-light inline-block">
+                    Full Stack Developer | UI/UX Designer | Creative Coder
+                </p>
+            </div>
+            <p class="text-gray-400 max-w-2xl mx-auto mb-12 text-lg leading-relaxed reveal">
+                Crafting digital experiences that blend innovation with functionality. 
+                Transforming ideas into reality through code and creativity.
+            </p>
+            <div class="flex justify-center gap-6 reveal">
+                <a href="#projects" class="neon-btn">
+                    View My Work
+                </a>
+                <a href="#contact" class="neon-btn" style="border-color: #ff00ff; color: #ff00ff;">
+                    Get In Touch
+                </a>
+            </div>
+            
+            <!-- Social Links -->
+            <div class="mt-16 flex justify-center space-x-6 reveal">
+                <a href="#" class="w-12 h-12 rounded-full border border-cyan-500/50 flex items-center justify-center hover:bg-cyan-500 hover:text-black transition-all duration-300 transform hover:scale-110">
+                    <i class="fab fa-github text-xl"></i>
+                </a>
+                <a href="#" class="w-12 h-12 rounded-full border border-cyan-500/50 flex items-center justify-center hover:bg-cyan-500 hover:text-black transition-all duration-300 transform hover:scale-110">
+                    <i class="fab fa-linkedin text-xl"></i>
+                </a>
+                <a href="#" class="w-12 h-12 rounded-full border border-cyan-500/50 flex items-center justify-center hover:bg-cyan-500 hover:text-black transition-all duration-300 transform hover:scale-110">
+                    <i class="fab fa-twitter text-xl"></i>
+                </a>
+                <a href="#" class="w-12 h-12 rounded-full border border-cyan-500/50 flex items-center justify-center hover:bg-cyan-500 hover:text-black transition-all duration-300 transform hover:scale-110">
+                    <i class="fab fa-instagram text-xl"></i>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-cyan-400 text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 relative">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2 reveal">
+                    <div class="relative">
+                        <div class="w-80 h-80 mx-auto relative">
+                            <div class="absolute inset-0 border-2 border-cyan-500 rounded-full animate-spin" style="animation-duration: 10s;"></div>
+                            <div class="absolute inset-4 border-2 border-purple-500 rounded-full animate-spin" style="animation-duration: 15s; animation-direction: reverse;"></div>
+                            <div class="absolute inset-8 bg-gradient-to-br from-cyan-500/20 to-purple-500/20 rounded-full flex items-center justify-center backdrop-blur-sm">
+                                <i class="fas fa-code text-6xl text-cyan-400"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2 reveal">
+                    <h2 class="text-4xl font-['Orbitron'] font-bold mb-6 text-cyan-400">ABOUT ME</h2>
+                    <h3 class="text-2xl mb-4 text-white">Building the future, one line of code at a time</h3>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        I'm Vihanga Kavish, a passionate full-stack developer with expertise in modern web technologies. 
+                        With a keen eye for design and a love for clean code, I create web applications that not only 
+                        look stunning but perform exceptionally.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 mb-8">
+                        <div class="border-l-2 border-cyan-500 pl-4">
+                            <div class="text-3xl font-bold text-white">5+</div>
+                            <div class="text-gray-400">Years Experience</div>
+                        </div>
+                        <div class="border-l-2 border-purple-500 pl-4">
+                            <div class="text-3xl font-bold text-white">50+</div>
+                            <div class="text-gray-400">Projects Completed</div>
+                        </div>
+                        <div class="border-l-2 border-cyan-500 pl-4">
+                            <div class="text-3xl font-bold text-white">30+</div>
+                            <div class="text-gray-400">Happy Clients</div>
+                        </div>
+                        <div class="border-l-2 border-purple-500 pl-4">
+                            <div class="text-3xl font-bold text-white">24/7</div>
+                            <div class="text-gray-400">Support</div>
+                        </div>
+                    </div>
+                    <button class="neon-btn" onclick="downloadCV()">
+                        <i class="fas fa-download mr-2"></i>Download CV
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-black/30">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl font-['Orbitron'] font-bold mb-4 text-cyan-400">TECHNICAL SKILLS</h2>
+                <p class="text-gray-400">Technologies I work with daily</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="skill-card p-6 rounded-xl reveal">
+                    <div class="text-5xl mb-4 text-cyan-400"><i class="fab fa-react"></i></div>
+                    <h3 class="text-xl font-bold mb-2">React.js</h3>
+                    <p class="text-gray-400 text-sm">Building interactive UIs with modern React patterns and hooks.</p>
+                    <div class="mt-4 h-2 bg-gray-700 rounded-full overflow-hidden">
+                        <div class="h-full bg-cyan-400 w-[95%] animate-pulse"></div>
+                    </div>
+                </div>
+
+                <div class="skill-card p-6 rounded-xl reveal">
+                    <div class="text-5xl mb-4 text-purple-400"><i class="fab fa-node"></i></div>
+                    <h3 class="text-xl font-bold mb-2">Node.js</h3>
+                    <p class="text-gray-400 text-sm">Server-side JavaScript runtime for scalable applications.</p>
+                    <div class="mt-4 h-2 bg-gray-700 rounded-full overflow-hidden">
+                        <div class="h-full bg-purple-400 w-[90%] animate-pulse"></div>
+                    </div>
+                </div>
+
+                <div class="skill-card p-6 rounded-xl reveal">
+                    <div class="text-5xl mb-4 text-yellow-400"><i class="fab fa-js"></i></div>
+                    <h3 class="text-xl font-bold mb-2">JavaScript</h3>
+                    <p class="text-gray-400 text-sm">ES6+ features, async programming, and DOM manipulation.</p>
+                    <div class="mt-4 h-2 bg-gray-700 rounded-full overflow-hidden">
+                        <div class="h-full bg-yellow-400 w-[98%] animate-pulse"></div>
+                    </div>
+                </div>
+
+                <div class="skill-card p-6 rounded-xl reveal">
+                    <div class="text-5xl mb-4 text-blue-400"><i class="fab fa-python"></i></div>
+                    <h3 class="text-xl font-bold mb-2">Python</h3>
+                    <p class="text-gray-400 text-sm">Backend development, automation, and data processing.</p>
+                    <div class="mt-4 h-2 bg-gray-700 rounded-full overflow-hidden">
+                        <div class="h-full bg-blue-400 w-[85%] animate-pulse"></div>
+                    </div>
+                </div>
+
+                <div class="skill-card p-6 rounded-xl reveal">
+                    <div class="text-5xl mb-4 text-orange-400"><i class="fab fa-html5"></i></div>
+                    <h3 class="text-xl font-bold mb-2">HTML5/CSS3</h3>
+                    <p class="text-gray-400 text-sm">Semantic markup, animations, and responsive design.</p>
+                    <div class="mt-4 h-2 bg-gray-700 rounded-full overflow-hidden">
+                        <div class="h-full bg-orange-400 w-[100%]"></div>
+                    </div>
+                </div>
+
+                <div class="skill-card p-6 rounded-xl reveal">
+                    <div class="text-5xl mb-4 text-green-400"><i class="fas fa-database"></i></div>
+                    <h3 class="text-xl font-bold mb-2">MongoDB</h3>
+                    <p class="text-gray-400 text-sm">NoSQL database design and management.</p>
+                    <div class="mt-4 h-2 bg-gray-700 rounded-full overflow-hidden">
+                        <div class="h-full bg-green-400 w-[88%] animate-pulse"></div>
+                    </div>
+                </div>
+
+                <div class="skill-card p-6 rounded-xl reveal">
+                    <div class="text-5xl mb-4 text-cyan-300"><i class="fab fa-docker"></i></div>
+                    <h3 class="text-xl font-bold mb-2">Docker</h3>
+                    <p class="text-gray-400 text-sm">Containerization and deployment automation.</p>
+                    <div class="mt-4 h-2 bg-gray-700 rounded-full overflow-hidden">
+                        <div class="h-full bg-cyan-300 w-[80%] animate-pulse"></div>
+                    </div>
+                </div>
+
+                <div class="skill-card p-6 rounded-xl reveal">
+                    <div class="text-5xl mb-4 text-white"><i class="fab fa-git-alt"></i></div>
+                    <h3 class="text-xl font-bold mb-2">Git</h3>
+                    <p class="text-gray-400 text-sm">Version control and collaborative development.</p>
+                    <div class="mt-4 h-2 bg-gray-700 rounded-full overflow-hidden">
+                        <div class="h-full bg-white w-[92%] animate-pulse"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl font-['Orbitron'] font-bold mb-4 text-cyan-400">FEATURED PROJECTS</h2>
+                <p class="text-gray-400">Some of my recent work</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="group relative overflow-hidden rounded-xl reveal">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-10"></div>
+                    <div class="h-64 bg-gradient-to-br from-cyan-500/20 to-purple-500/20 flex items-center justify-center border border-cyan-500/30 group-hover:border-cyan-500 transition-all">
+                        <i class="fas fa-shopping-cart text-6xl text-cyan-400 group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 z-20 transform translate-y-4 group-hover:translate-y-0 transition-transform">
+                        <h3 class="text-xl font-bold text-white mb-2">E-Commerce Platform</h3>
+                        <p class="text-gray-400 text-sm mb-4 opacity-0 group-hover:opacity-100 transition-opacity">Full-stack online store with payment integration</p>
+                        <div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <span class="px-3 py-1 bg-cyan-500/20 text-cyan-400 text-xs rounded-full">React</span>
+                            <span class="px-3 py-1 bg-purple-500/20 text-purple-400 text-xs rounded-full">Node.js</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group relative overflow-hidden rounded-xl reveal">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-10"></div>
+                    <div class="h-64 bg-gradient-to-br from-purple-500/20 to-pink-500/20 flex items-center justify-center border border-purple-500/30 group-hover:border-purple-500 transition-all">
+                        <i class="fas fa-chart-line text-6xl text-purple-400 group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 z-20 transform translate-y-4 group-hover:translate-y-0 transition-transform">
+                        <h3 class="text-xl font-bold text-white mb-2">Analytics Dashboard</h3>
+                        <p class="text-gray-400 text-sm mb-4 opacity-0 group-hover:opacity-100 transition-opacity">Real-time data visualization platform</p>
+                        <div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <span class="px-3 py-1 bg-purple-500/20 text-purple-400 text-xs rounded-full">Vue.js</span>
+                            <span class="px-3 py-1 bg-blue-500/20 text-blue-400 text-xs rounded-full">D3.js</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group relative overflow-hidden rounded-xl reveal">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-10"></div>
+                    <div class="h-64 bg-gradient-to-br from-green-500/20 to-cyan-500/20 flex items-center justify-center border border-green-500/30 group-hover:border-green-500 transition-all">
+                        <i class="fas fa-mobile-alt text-6xl text-green-400 group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 z-20 transform translate-y-4 group-hover:translate-y-0 transition-transform">
+                        <h3 class="text-xl font-bold text-white mb-2">Mobile Banking App</h3>
+                        <p class="text-gray-400 text-sm mb-4 opacity-0 group-hover:opacity-100 transition-opacity">Secure financial management application</p>
+                        <div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <span class="px-3 py-1 bg-green-500/20 text-green-400 text-xs rounded-full">React Native</span>
+                            <span class="px-3 py-1 bg-yellow-500/20 text-yellow-400 text-xs rounded-full">Firebase</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-black/30">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="text-4xl font-['Orbitron'] font-bold mb-4 text-cyan-400">GET IN TOUCH</h2>
+                    <p class="text-gray-400">Let's create something amazing together</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <div class="reveal">
+                        <div class="space-y-6">
+                            <div class="flex items-center space-x-4 p-4 bg-white/5 rounded-lg border border-cyan-500/20 hover:border-cyan-500 transition-colors">
+                                <div class="w-12 h-12 rounded-full bg-cyan-500/20 flex items-center justify-center text-cyan-400">
+                                    <i class="fas fa-envelope text-xl"></i>
+                                </div>
+                                <div>
+                                    <div class="text-gray-400 text-sm">Email</div>
+                                    <div class="text-white font-semibold">vihanga@example.com</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center space-x-4 p-4 bg-white/5 rounded-lg border border-purple-500/20 hover:border-purple-500 transition-colors">
+                                <div class="w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-400">
+                                    <i class="fas fa-phone text-xl"></i>
+                                </div>
+                                <div>
+                                    <div class="text-gray-400 text-sm">Phone</div>
+                                    <div class="text-white font-semibold">+94 77 123 4567</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center space-x-4 p-4 bg-white/5 rounded-lg border border-green-500/20 hover:border-green-500 transition-colors">
+                                <div class="w-12 h-12 rounded-full bg-green-500/20 flex items-center justify-center text-green-400">
+                                    <i class="fas fa-map-marker-alt text-xl"></i>
+                                </div>
+                                <div>
+                                    <div class="text-gray-400 text-sm">Location</div>
+                                    <div class="text-white font-semibold">Colombo, Sri Lanka</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form class="space-y-4 reveal" onsubmit="handleContact(event)">
+                        <input type="text" placeholder="Your Name" class="admin-input rounded-lg" required>
+                        <input type="email" placeholder="Your Email" class="admin-input rounded-lg" required>
+                        <textarea placeholder="Your Message" rows="4" class="admin-input rounded-lg resize-none" required></textarea>
+                        <button type="submit" class="neon-btn w-full">
+                            <i class="fas fa-paper-plane mr-2"></i>Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-cyan-500/20 text-center text-gray-400">
+        <p>&copy; 2024 Vihanga Kavish. All rights reserved. | Designed with <i class="fas fa-heart text-red-500"></i> and Code</p>
+    </footer>
+
+    <!-- Admin Login Modal -->
+    <div id="adminModal" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-['Orbitron'] font-bold text-cyan-400">
+                    <i class="fas fa-shield-alt mr-2"></i>ADMIN ACCESS
+                </h2>
+                <button onclick="closeAdminModal()" class="text-gray-400 hover:text-white text-2xl">&times;</button>
+            </div>
+            
+            <div id="loginForm">
+                <p class="text-gray-400 mb-6 text-sm">Enter your credentials to access the admin dashboard</p>
+                <input type="password" id="adminPassword" placeholder="Enter Password" class="admin-input rounded-lg mb-4" onkeypress="handleEnter(event)">
+                <button onclick="checkPassword()" class="neon-btn w-full">
+                    <i class="fas fa-unlock mr-2"></i>LOGIN
+                </button>
+                <p id="errorMsg" class="text-red-500 mt-4 text-center hidden">Incorrect password!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" class="admin-dashboard">
+        <div class="admin-sidebar">
+            <div class="text-2xl font-['Orbitron'] font-bold text-cyan-400 mb-8">ADMIN PANEL</div>
+            <nav class="space-y-4">
+                <a href="#" class="block p-3 rounded bg-cyan-500/20 text-cyan-400 border-l-4 border-cyan-400">
+                    <i class="fas fa-home mr-2"></i>Dashboard
+                </a>
+                <a href="#" class="block p-3 rounded hover:bg-white/5 text-gray-300 transition-colors">
+                    <i class="fas fa-user mr-2"></i>Profile
+                </a>
+                <a href="#" class="block p-3 rounded hover:bg-white/5 text-gray-300 transition-colors">
+                    <i class="fas fa-project-diagram mr-2"></i>Projects
+                </a>
+                <a href="#" class="block p-3 rounded hover:bg-white/5 text-gray-300 transition-colors">
+                    <i class="fas fa-envelope mr-2"></i>Messages
+                </a>
+                <a href="#" class="block p-3 rounded hover:bg-white/5 text-gray-300 transition-colors">
+                    <i class="fas fa-cog mr-2"></i>Settings
+                </a>
+                <button onclick="logout()" class="block w-full text-left p-3 rounded hover:bg-red-500/20 text-red-400 transition-colors mt-8">
+                    <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                </button>
+            </nav>
+        </div>
+        
+        <div class="admin-main">
+            <div class="flex justify-between items-center mb-8">
+                <h1 class="text-3xl font-['Orbitron'] font-bold text-white">Dashboard Overview</h1>
+                <div class="text-gray-400">Welcome back, Vihanga!</div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="stat-card">
+                    <i class="fas fa-eye text-3xl text-cyan-400 mb-2"></i>
+                    <div class="text-3xl font-bold text-white" id="visitorCount">1,234</div>
+                    <div class="text-gray-400 text-sm">Total Visitors</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-envelope text-3xl text-purple-400 mb-2"></i>
+                    <div class="text-3xl font-bold text-white">12</div>
+                    <div class="text-gray-400 text-sm">New Messages</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-project-diagram text-3xl text-green-400 mb-2"></i>
+                    <div class="text-3xl font-bold text-white">8</div>
+                    <div class="text-gray-400 text-sm">Active Projects</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-code text-3xl text-yellow-400 mb-2"></i>
+                    <div class="text-3xl font-bold text-white">50+</div>
+                    <div class="text-gray-400 text-sm">Code Commits</div>
+                </div>
+            </div>
+
+            <div class="bg-white/5 rounded-lg p-6 border border-cyan-500/20">
+                <h3 class="text-xl font-bold text-white mb-4">Recent Activity</h3>
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between p-4 bg-black/30 rounded-lg">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-10 h-10 rounded-full bg-cyan-500/20 flex items-center justify-center text-cyan-400">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div>
+                                <div class="text-white font-semibold">New visitor from Colombo</div>
+                                <div class="text-gray-400 text-sm">2 minutes ago</div>
+                            </div>
+                        </div>
+                        <span class="text-cyan-400 text-sm">View</span>
+                    </div>
+                    <div class="flex items-center justify-between p-4 bg-black/30 rounded-lg">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-400">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <div class="text-white font-semibold">New message received</div>
+                                <div class="text-gray-400 text-sm">1 hour ago</div>
+                            </div>
+                        </div>
+                        <span class="text-purple-400 text-sm">Read</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Password configuration - Change this to your desired password
+        const ADMIN_PASSWORD = "vihanga2024";
+        
+        // Initialize particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // Custom cursor
+        function initCursor() {
+            const cursor = document.getElementById('cursor');
+            const follower = document.getElementById('cursor-follower');
+            
+            document.addEventListener('mousemove', (e) => {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+                
+                setTimeout(() => {
+                    follower.style.left = e.clientX - 10 + 'px';
+                    follower.style.top = e.clientY - 10 + 'px';
+                }, 100);
+            });
+
+            document.addEventListener('mousedown', () => {
+                cursor.style.transform = 'scale(0.8)';
+            });
+
+            document.addEventListener('mouseup', () => {
+                cursor.style.transform = 'scale(1)';
+            });
+        }
+
+        // Scroll reveal animation
+        function initScrollReveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            const revealOnScroll = () => {
+                reveals.forEach(element => {
+                    const windowHeight = window.innerHeight;
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 150;
+                    
+                    if (elementTop < windowHeight - elementVisible) {
+                        element.classList.add('active');
+                    }
+                });
+            };
+
+            window.addEventListener('scroll', revealOnScroll);
+            revealOnScroll();
+        }
+
+        // Admin Modal Functions
+        function openAdminModal() {
+            document.getElementById('adminModal').style.display = 'block';
+            document.getElementById('adminPassword').value = '';
+            document.getElementById('errorMsg').classList.add('hidden');
+            document.getElementById('adminPassword').focus();
+        }
+
+        function closeAdminModal() {
+            document.getElementById('adminModal').style.display = 'none';
+        }
+
+        function handleEnter(event) {
+            if (event.key === 'Enter') {
+                checkPassword();
+            }
+        }
+
+        function checkPassword() {
+            const input = document.getElementById('adminPassword').value;
+            if (input === ADMIN_PASSWORD) {
+                closeAdminModal();
+                document.getElementById('adminDashboard').style.display = 'block';
+                document.body.style.overflow = 'hidden';
+                animateVisitorCount();
+            } else {
+                document.getElementById('errorMsg').classList.remove('hidden');
+                document.getElementById('adminPassword').value = '';
+                // Shake animation
+                const modal = document.querySelector('.modal-content');
+                modal.style.animation = 'none';
+                setTimeout(() => {
+                    modal.style.animation = 'modalSlide 0.3s ease';
+                }, 10);
+            }
+        }
+
+        function logout() {
+            document.getElementById('adminDashboard').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Animate visitor count
+        function animateVisitorCount() {
+            const element = document.getElementById('visitorCount');
+            let count = 0;
+            const target = 1234;
+            const increment = target / 50;
+            
+            const timer = setInterval(() => {
+                count += increment;
+                if (count >= target) {
+                    element.textContent = target.toLocaleString();
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(count).toLocaleString();
+                }
+            }, 30);
+        }
+
+        // Contact form handler
+        function handleContact(event) {
+            event.preventDefault();
+            alert('Message sent successfully! I will get back to you soon.');
+            event.target.reset();
+        }
+
+        // Download CV handler
+        function downloadCV() {
+            alert('CV download started...');
+        }
+
+        // Close modal on outside click
+        window.onclick = function(event) {
+            const modal = document.getElementById('adminModal');
+            if (event.target === modal) {
+                closeAdminModal();
+            }
+        }
+
+        // Initialize everything when page loads
+        window.addEventListener('load', () => {
+            // Hide loader
+            setTimeout(() => {
+                document.getElementById('loader').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('loader').style.display = 'none';
+                }, 500);
+            }, 1500);
+
+            createParticles();
+            initCursor();
+            initScrollReveal();
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
